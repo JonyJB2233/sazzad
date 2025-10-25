@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sajjad Hossain | Cyber Security Researcher</title>
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #0a0a0a;
+      color: #eaeaea;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      background: #111;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 3rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    }
+
+    nav .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #00ffcc;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    nav ul li a:hover {
+      color: #00ffcc;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .social-links a {
+      color: #eaeaea;
+      font-size: 1.2rem;
+      transition: color 0.3s, transform 0.3s;
+    }
+
+    .social-links a:hover {
+      color: #00ffcc;
+      transform: scale(1.1);
+    }
+
+    /* ===== HERO SECTION ===== */
+    header {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(to right, #0a0a0a, #111, #0a0a0a);
+      text-align: center;
+      padding: 0 1rem;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      color: #00ffcc;
+    }
+
+    header h2 {
+      font-size: 1.8rem;
+      margin: 10px 0;
+    }
+
+    .typing {
+      border-right: 2px solid #00ffcc;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    header p {
+      max-width: 600px;
+      margin-top: 20px;
+      color: #ccc;
+    }
+
+    /* ===== ABOUT SECTION ===== */
+    section {
+      padding: 4rem 2rem;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    #about {
+      text-align: center;
+    }
+
+    #about h2 {
+      color: #00ffcc;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .profile-pic {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 3px solid #00ffcc;
+      box-shadow: 0 0 20px rgba(0, 255, 204, 0.4);
+      object-fit: cover;
+      transition: 0.4s ease;
+    }
+
+    .profile-pic:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(0, 255, 204, 0.7);
+    }
+
+    #about p {
+      color: #ccc;
+      font-size: 1.1rem;
+      max-width: 800px;
+    }
+
+    /* ===== PROJECTS ===== */
+    #projects {
+      text-align: center;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .project {
+      background: #1a1a1a;
+      padding: 1.5rem;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      border: 1px solid #222;
+    }
+
+    .project:hover {
+      transform: translateY(-5px);
+      border-color: #00ffcc;
+    }
+
+    .project h3 {
+      color: #00ffcc;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ===== CONTACT ===== */
+    #contact {
+      text-align: center;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-width: 500px;
+      margin: 2rem auto 0;
+    }
+
+    input, textarea {
+      padding: 0.8rem;
+      border: 1px solid #333;
+      border-radius: 5px;
+      background: #111;
+      color: #eaeaea;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #00ffcc;
+      outline: none;
+    }
+
+    button {
+      padding: 0.8rem;
+      background: #00ffcc;
+      color: #111;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #00ccaa;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #111;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.9rem;
+      color: #777;
+      border-top: 1px solid #222;
+    }
+
+    footer .social-links {
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      header h1 {
+        font-size: 2.3rem;
+      }
+      header h2 {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">Sajjad Hossain</div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="social-links">
+      <a href="https://www.linkedin.com/in/yourprofile" target="_blank"><i class="fab fa-linkedin"></i></a>
+      <a href="https://www.facebook.com/yourprofile" target="_blank"><i class="fab fa-facebook"></i></a>
+      <a href="https://wa.me/yourwhatsappnumber" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://www.youtube.com/@yourchannel" target="_blank"><i class="fab fa-youtube"></i></a>
+    </div>
+  </nav>
+
+  <header>
+    <h1>Hi, I'm Sajjad Hossain</h1>
+    <h2 class="typing"></h2>
+    <p>Cyber Security Researcher passionate about ethical hacking, penetration testing, and securing digital infrastructures. I explore vulnerabilities and help make the internet safer for everyone.</p>
+  </header>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="about-container">
+      <!-- 👇 Replace sajjad.jpg with your actual image file name -->
+      <img src="Jani8.jpg" alt="Sajjad Hossain" class="profile-pic">
+      <p>
+        I'm a cyber security researcher with experience in vulnerability assessment, malware analysis, and penetration testing. 
+        My focus is on identifying potential security gaps and creating solutions to strengthen system defenses. 
+        I’m deeply interested in ethical hacking, digital forensics, and cybersecurity awareness.
+      </p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="project-grid">
+      <div class="project">
+        <h3>Network Vulnerability Scanner</h3>
+        <p>Developed a Python-based tool to scan networks and identify open ports, weak configurations, and potential exploits.</p>
+      </div>
+      <div class="project">
+        <h3>Malware Analysis Toolkit</h3>
+        <p>Created an isolated sandbox environment to safely analyze and classify malware behavior patterns.</p>
+      </div>
+      <div class="project">
+        <h3>Web Application Security Audit</h3>
+        <p>Performed penetration testing on web apps using OWASP methodologies and helped patch critical vulnerabilities.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form onsubmit="return handleSubmit(event)">
+      <input type="text" id="name" placeholder="Your Name" required />
+      <input type="email" id="email" placeholder="Your Email" required />
+      <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    <div class="social-links">
+      <a href="https://www.linkedin.com/in/yourprofile" target="_blank"><i class="fab fa-linkedin"></i></a>
+      <a href="https://www.facebook.com/yourprofile" target="_blank"><i class="fab fa-facebook"></i></a>
+      <a href="https://wa.me/yourwhatsappnumber" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://www.youtube.com/@yourchannel" target="_blank"><i class="fab fa-youtube"></i></a>
+    </div>
+    <p>© 2025 Sajjad Hossain | Cyber Security Researcher</p>
+  </footer>
+
+  <script>
+    // ===== Typing Animation =====
+    const roles = [
+      "Cyber Security Researcher",
+      "Ethical Hacker",
+      "Penetration Tester",
+      "Bug Bounty Hunter"
+    ];
+    let roleIndex = 0;
+    let charIndex = 0;
+    const typingSpeed = 120;
+    const erasingSpeed = 60;
+    const delayBetweenRoles = 2000;
+    const typingElement = document.querySelector(".typing");
+
+    function type() {
+      if (charIndex < roles[roleIndex].length) {
+        typingElement.textContent += roles[roleIndex].charAt(charIndex);
+        charIndex++;
+        setTimeout(type, typingSpeed);
+      } else {
+        setTimeout(erase, delayBetweenRoles);
+      }
+    }
+
+    function erase() {
+      if (charIndex > 0) {
+        typingElement.textContent = roles[roleIndex].substring(0, charIndex - 1);
+        charIndex--;
+        setTimeout(erase, erasingSpeed);
+      } else {
+        roleIndex = (roleIndex + 1) % roles.length;
+        setTimeout(type, 500);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => setTimeout(type, 500));
+
+    // ===== Contact Form Handling =====
+    function handleSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      if (name && email && message) {
+        alert(`Thank you, ${name}! Your message has been sent successfully.`);
+        e.target.reset();
+      } else {
+        alert("Please fill in all fields.");
+      }
+      return false;
+    }
+  </script>
+</body>
+</html>
